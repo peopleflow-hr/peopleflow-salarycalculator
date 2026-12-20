@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/salary-calculator-site/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="حاسبة مرتبات مصر: من الإجمالي إلى الصافي والعكس. تقدير استرشادي من PeopleFlow.">
+  <meta name="theme-color" content="#2E2A72">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="PeopleFlow Salary">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- الخطوط بتتحمّل مع main.dart.js بالتوازي، مش بعد ما المحرك يجهز (كانت بتضيف ثواني) -->
+  <link rel="preload" href="assets/assets/fonts/IBMPlexSansArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/IBMPlexSansArabic-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/IBMPlexSansArabic-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/IBMPlexSansArabic-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="font" type="font/otf" crossorigin>
+
+  <title>PeopleFlow Salary Calculator</title>
+  <style>
+    /* شاشة تحميل خفيفة لحد ما أول شاشة في التطبيق تظهر (بدل الصفحة الفاضية) */
+    html, body { margin: 0; background: #F5F5FD; }
+    #pf-splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 18px; background: #F5F5FD; color: #2E2A72; z-index: 1;
+      font: 600 15px system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; transition: opacity .25s; }
+    #pf-splash .pf-logo { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center;
+      color: #1C1950; font-weight: 700; font-size: 24px; background: linear-gradient(160deg, #F5C977, #E8A33D); box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    #pf-splash .pf-bar { width: 120px; height: 4px; border-radius: 4px; background: rgba(91,91,214,.18); overflow: hidden; }
+    #pf-splash .pf-bar::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 4px; background: #5B5BD6;
+      animation: pf-slide 1.1s ease-in-out infinite; }
+    @keyframes pf-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+    @media (prefers-reduced-motion: reduce) { #pf-splash .pf-bar::after { animation: none; width: 100%; } }
+    @media (prefers-color-scheme: dark) { html, body, #pf-splash { background: #0E0F2A; color: #C5C9FF; } }
+  </style>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="pf-splash" role="status" aria-live="polite"><div class="pf-logo">PF</div><div class="pf-bar"></div></div>
+  <script>
+    // بتختفي أول ما Flutter يرسم أول شاشة (وبعد 20 ثانية على الأكتر عشان ما تعلقش).
+    (function () {
+      var gone = false;
+      function hide() {
+        if (gone) return; gone = true;
+        var el = document.getElementById('pf-splash'); if (!el) return;
+        el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 300);
+      }
+      window.addEventListener('flutter-first-frame', hide);
+      setTimeout(hide, 20000);
+    })();
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

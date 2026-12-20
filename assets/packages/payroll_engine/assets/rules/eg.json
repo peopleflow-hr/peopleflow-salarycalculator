@@ -1,0 +1,24 @@
+{
+  "country": "EG",
+  "currency": "EGP",
+  "versions": [
+    {
+      "effectiveFrom": "2026-01-01",
+      "insurance": {"employeeRate": 0.11, "minWage": 2700, "maxWage": 16700},
+      "martyrsRate": 0.0005,
+      "personalExemptionAnnual": 20000,
+      "pwdExemptionAnnual": 30000,
+      "brackets": [
+        {"from": 0, "to": 40000, "rate": 0},
+        {"from": 40000, "to": 55000, "rate": 0.10},
+        {"from": 55000, "to": 70000, "rate": 0.15},
+        {"from": 70000, "to": 200000, "rate": 0.20},
+        {"from": 200000, "to": 400000, "rate": 0.225},
+        {"from": 400000, "to": 1200000, "rate": 0.25},
+        {"from": 1200000, "to": null, "rate": 0.275}
+      ],
+      "privateDeductionCap": {"percent": 0.15, "annualAmount": 10000},
+      "verified": {"insuranceLimits": true, "brackets": false}
+    }
+  ]
+}
